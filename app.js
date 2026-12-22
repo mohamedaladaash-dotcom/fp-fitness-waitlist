@@ -65,7 +65,7 @@
     if (ok) {
       els.count.textContent = fmt(state.total);
       els.nextNum.textContent = fmt(state.total + 1);
-      els.nextLine.hidden = false;
+      els.nextLine.hidden = !els.confirmCard.hidden;
       els.gauges.hidden = false;
       els.coachVal.textContent = fmt(state.coach) + ' من 100';
       els.heroVal.textContent = fmt(state.hero) + ' من 500';
@@ -130,6 +130,7 @@
   function showConfirm(number, total) {
     els.formCard.hidden = true;
     els.confirmCard.hidden = false;
+    if (els.nextLine) els.nextLine.hidden = true;
     els.queueNum.textContent = fmt(number);
     els.queueTotal.textContent = fmt(total);
     if (window.scrollY > 0) {
@@ -140,6 +141,7 @@
   function showForm() {
     els.confirmCard.hidden = true;
     els.formCard.hidden = false;
+    if (els.nextLine) els.nextLine.hidden = false;
   }
 
   els.form.addEventListener('submit', function (e) {
