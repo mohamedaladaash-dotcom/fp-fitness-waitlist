@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a4a2a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FP FITNESS — قايمة الانتظار">
+<meta property="og:description" content="احجز مكانك في قايمة انتظار FP FITNESS قبل ما البرنامج ينزل.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233a4a2a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' font-weight='700' fill='%23f0e7ca' text-anchor='middle'%3EFP%3C/text%3E%3C/svg%3E">
+<title>FP FITNESS — قايمة الانتظار</title>
+<meta name="description" content="احجز مكانك في قايمة انتظار FP FITNESS قبل ما البرنامج ينزل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <span class="bar-title">قايمة الانتظار</span>
+    <span class="brand">FP FITNESS</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="rule" aria-hidden="true"></span>
+    <h1>احجز مكانك قبل ما البرنامج ينزل</h1>
+    <p class="lede">برنامج بيوصّل تمرين البطل لكوتشه، مجموعة بمجموعة، لايف. والكوتش بيشوف كل مجموعة أول ما تتسجّل.</p>
+  </section>
+
+  <section class="card counter" aria-labelledby="counter-label">
+    <div class="counter-head">
+      <h2 class="label" id="counter-label">مستنيين دلوقتي</h2>
+      <span class="mono-tag" id="live-tag">LIVE</span>
+    </div>
+
+    <div class="count-row">
+      <p class="count" id="count" aria-live="polite">—</p>
+      <div class="side" id="next-line" hidden>
+        <span class="side-label">رقمك هيكون</span>
+        <span class="side-num" id="next-num">—</span>
+      </div>
+    </div>
+
+    <div class="gauges" id="gauges" hidden>
+      <div class="gauge">
+        <div class="gauge-row">
+          <span class="gauge-name">كوتش</span>
+          <span class="gauge-val mono" id="coach-val">0 / 100</span>
+        </div>
+        <div class="meter"><i id="coach-bar"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-row">
+          <span class="gauge-name">بطل</span>
+          <span class="gauge-val mono" id="hero-val">0 / 500</span>
+        </div>
+        <div class="meter"><i id="hero-bar"></i></div>
+      </div>
+    </div>
+
+    <p class="fine" id="count-note">الرقم بيتحدّث مع كل حجز جديد، من أي موبايل.</p>
+  </section>
+
+  <section class="card form-card" id="form-card" aria-labelledby="form-title">
+    <div class="card-head">
+      <h2 class="label" id="form-title">احجز مكانك</h2>
+      <span class="mono-tag">01</span>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="محمد سيد" required>
+        <p class="err" data-for="name"></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">الموبايل</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="01000000000" maxlength="11" required>
+        <p class="err" data-for="phone"></p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="role-label">انت إيه؟</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="role-label">
+          <button type="button" class="seg" data-role="coach" role="radio" aria-checked="false">كوتش</button>
+          <button type="button" class="seg" data-role="hero" role="radio" aria-checked="false">بطل</button>
+        </div>
+        <p class="err" data-for="role"></p>
+      </div>
+
+      <div class="field">
+        <label for="city">المدينة</label>
+        <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="القاهرة" required>
+        <p class="err" data-for="city"></p>
+      </div>
+
+      <button class="submit" id="submit" type="submit">احجز مكانك</button>
+      <p class="fine center">مفيش دفع ومفيش عربون. الحجز مجاني.</p>
+    </form>
+  </section>
+
+  <section class="card confirm" id="confirm-card" hidden aria-live="polite">
+    <div class="card-head">
+      <h2 class="label">تم الحجز</h2>
+      <span class="mono-tag">02</span>
+    </div>
+
+    <p class="confirm-kicker">تمام، انت في القايمة</p>
+    <p class="queue" id="queue-num">—</p>
+    <p class="queue-sub">من أصل <b id="queue-total">—</b> مستني</p>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <p class="confirm-line">هنكلمك على الموبايل أول ما البرنامج يفتح.</p>
+    <p class="fine">الحجز مجاني بالكامل، مفيش دفع ولا عربون.</p>
+    <button class="ghost" id="again" type="button">احجز حد تاني</button>
+  </section>
+
+  <section class="card offer" aria-labelledby="offer-title">
+    <div class="card-head">
+      <h2 class="label" id="offer-title">العرض</h2>
+      <span class="mono-tag">03</span>
+    </div>
+
+    <div class="offer-row">
+      <div class="offer-num mono">100</div>
+      <div class="offer-text">
+        <b>أول 100 كوتش</b>
+        <span>3 شهور مجاني عند الإطلاق</span>
+      </div>
+    </div>
+    <div class="dashed" aria-hidden="true"></div>
+    <div class="offer-row">
+      <div class="offer-num mono">500</div>
+      <div class="offer-text">
+        <b>أول 500 بطل</b>
+        <span>شهر مجاني عند الإطلاق</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos" aria-labelledby="videos-title">
+    <h2 class="section-title" id="videos-title">شوف البرنامج قبل ما ينزل</h2>
+    <div class="tiles">
+      <div class="tile" role="img" aria-label="فيديو — لسه فاضي">
+        <span class="play" aria-hidden="true"></span>
+        <span class="tile-label">فيديو</span>
+      </div>
+      <div class="tile" role="img" aria-label="فيديو — لسه فاضي">
+        <span class="play" aria-hidden="true"></span>
+        <span class="tile-label">فيديو</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>دي نسخة تجريبية للتصميم، مش النسخة النهائية.</p>
+    <p class="mono">FP FITNESS · WAITLIST · PROTOTYPE</p>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
